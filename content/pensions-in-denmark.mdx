@@ -1,0 +1,97 @@
+---
+title: 'How Pensions Work in Denmark — An Engineer’s Understanding'
+publishedAt: '2026-11-16'
+summary: 'What I have learned about the Danish pension system while building software for it: the three pillars, labour-market pensions, product types, and why the domain is harder than it looks.'
+---
+
+# How Pensions Work in Denmark
+
+I did not know much about pensions before working at Netcompany. Now that I build software for the pension domain every day, I want to write down what I understand — as an engineer, not as a financial adviser.
+
+> **Note:** This is my own simplified understanding. Rules, rates and thresholds change often, so check official sources (for example the Danish tax authority and pension providers) for anything that affects your own decisions. This is not financial advice.
+
+---
+
+## The big picture: three pillars
+
+Denmark's system is often described as having three layers, and it is regularly ranked among the best in the world.
+
+### 1. The public pension (Folkepension)
+
+A basic pension paid by the state and financed through taxes. It is available to residents once they reach the retirement age, and the amount depends on factors such as years of residence in Denmark and, for some supplements, income and assets. The retirement age is linked to life expectancy, so it has been rising over time.
+
+### 2. ATP and labour-market pensions
+
+This is where most of the working life savings are built.
+
+- **ATP** is a mandatory supplementary pension that pays a lifelong benefit. Employers and employees both pay into it.
+- **Labour-market pensions (arbejdsmarkedspensioner)** are usually set up through collective agreements or employment contracts. Employer and employee both contribute a percentage of salary, and the money is invested by a pension provider until retirement.
+
+Because of collective agreements, many Danes do not actively choose their pension provider — it comes with their job or their sector.
+
+### 3. Private savings
+
+Individual pension savings that people set up on their own, for example through a bank or insurer, in addition to what comes through work.
+
+---
+
+## It is not only savings — it is insurance too
+
+A Danish labour-market pension is more than an investment account. It usually includes cover for events during working life:
+
+- **Disability cover** if you cannot work.
+- **Critical illness cover.**
+- **Death cover**, with benefits for a spouse or children.
+
+For a software system, this means a member is not just an account with a balance — they have a set of coverages that depend on their agreement, age, and circumstances.
+
+---
+
+## How the money is paid out
+
+When people retire, the savings are turned into income in a few common ways:
+
+- **Lifelong annuity (livrente):** a payment for as long as you live.
+- **Instalment pension (ratepension):** payments over a fixed period, such as 10 to 25 years.
+- **Lump sum (kapitalpension / aldersopsparing):** a one-time payment, with different tax treatment depending on the product.
+
+The tax treatment is a large part of why the products differ. In general, contributions to many pension schemes are tax-deductible, returns are taxed at a special pension yield tax rate (PAL tax), and the payout is taxed according to the product type. The details are complicated and change, which is exactly why they are so important to model correctly.
+
+---
+
+## How the money is invested
+
+Providers manage the savings until retirement. Common approaches include:
+
+- **Market-rate products (markedsrente):** returns follow the markets, and the member carries the risk.
+- **Average-rate products (gennemsnitsrente):** returns are smoothed over time by the provider, with different guarantees and bonus mechanisms.
+- **Life-cycle products (livscyklus):** the risk is gradually reduced as the member gets closer to retirement.
+
+Many providers in Denmark are member-owned or linked to a sector or profession, which shapes how they think about their customers.
+
+---
+
+## Why this domain is hard for software
+
+Looking at it as an engineer, pensions are challenging in specific ways:
+
+1. **Time.** A member's relationship with a provider can last 40 years or more, and the system has to remain correct across all of it.
+2. **Rules change.** Legislation, tax rules and collective agreements evolve, and old rules still apply to old data.
+3. **Many parties.** Employers, members, tax authorities, providers and regulators all exchange information.
+4. **Money and trust.** Mistakes affect real people's retirement, so accuracy and auditability are essential.
+5. **Variation.** Every pension company has its own products, agreements and rules — which is exactly the challenge in building a product that serves several of them.
+
+---
+
+## What I have learned
+
+- Understanding the domain makes you a better engineer. Many technical decisions are really domain decisions.
+- The system is built for the long term, and software for it has to be built the same way.
+- Behind every record is a person planning for their future.
+
+I am still learning, and I expect my understanding to deepen over time. If you work in pensions and see something I got wrong, I would love to hear from you.
+
+---
+
+- **GitHub:** [https://www.github.com/tunglamforwork]
+- **LinkedIn:** [https://www.linkedin.com/in/ttlamdev/]

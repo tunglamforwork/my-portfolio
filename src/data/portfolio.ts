@@ -79,9 +79,9 @@ export const EXPERIENCES: Experience[] = [
 		location: 'Ho Chi Minh City, Vietnam',
 		website: 'https://www.netcompany.com',
 		summary:
-			'Working on Horizon, a Life & Pension platform for FORCA — a multi-tenant system serving the LP and PKA pension providers, delivering pension services to members across Denmark.',
+			'Building ALP (AMPLIO Life & Pension) in Netcompany’s PPD business unit — a pension product that gives pension companies a ready solution, starting with FORCA and with AP as the next customer. Previously on Horizon, a multi-tenant Life & Pension platform for FORCA.',
 		statement:
-			'Working directly with clients as a consultant — engineering Horizon, a Life & Pension platform that serves pension members across Denmark.',
+			'Moved from client project work on Horizon to the PPD business unit — building ALP, a pension product for pension companies.',
 		timeline: [
 			{
 				date: 'MAY 2026',
@@ -102,13 +102,19 @@ export const EXPERIENCES: Experience[] = [
 					'Horizon is built as a multi-tenant system serving two pension providers — LP and PKA — each with their own products and rules, delivering pension services to members across Denmark from a shared platform.',
 			},
 			{
+				date: 'AUG 2026',
+				title: 'From project to product',
+				description:
+					'Moved from the Horizon project to the PPD business unit to build ALP (AMPLIO Life & Pension) — a pension product designed as a solution for pension companies, with FORCA as the first customer and AP as the next.',
+			},
+			{
 				date: 'PRESENT',
 				title: 'The road ahead',
 				description:
-					'Continuing to grow into the Life & Pension domain, bridging client needs and engineering — one release at a time.',
+					'Growing the ALP product and deepening Life & Pension expertise — turning what one client needs into a solution many pension companies can adopt.',
 			},
 		],
-		relatedProjects: [],
+		relatedProjects: ['nexus'],
 	},
 	{
 		slug: 'link-brokerages',
@@ -187,6 +193,61 @@ export const EXPERIENCES: Experience[] = [
 ];
 
 export const PROJECTS: Project[] = [
+	{
+		slug: 'nexus',
+		title: 'Nexus',
+		descriptor: 'A personal visibility layer for engineering work',
+		year: '2026',
+		category: 'Desktop App',
+		image:
+			'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2400&auto=format&fit=crop',
+		dates: '2026 — Present',
+		role: 'Creator at Netcompany',
+		repo: 'https://github.com/tunglamforwork/nexus',
+		overview: [
+			'Day-to-day consulting work is scattered across systems — assigned issues and workpackage hours in Toolkit, pull requests and work items in Azure DevOps, and branches and uncommitted changes in local git. Nexus pulls them into one page: assigned issues, workpackage hours, deliverables, PRs, and work in flight.',
+			'It is a Windows desktop app that embeds its own API and database (PGlite, Postgres compiled to WASM), so there is no Docker, no Postgres install, and no server — install it and run it. The source systems stay the systems of record; Nexus only reads.',
+		],
+		highlights: [
+			{
+				title: 'One page for work in flight',
+				description:
+					'Aggregates Toolkit cases and defects, workpackages, deliverables and time registration, Azure DevOps PRs and work items, and local git clones and worktrees into a single dashboard.',
+			},
+			{
+				title: 'Read-only by design',
+				description:
+					'Toolkit and Azure DevOps remain the systems of record. Nexus only reads from them, so it can never change what the team relies on.',
+			},
+			{
+				title: 'Resilient background sync',
+				description:
+					'Syncs on an interval and on demand into a local database, so the dashboard still shows the last good data when a source is down. Each source fails independently.',
+			},
+			{
+				title: 'Work linked by tag',
+				description:
+					'Branches, commits, and PR titles tagged with a workpackage ID tie code back to Toolkit work, and daily snapshots power burn-rate forecasts.',
+			},
+			{
+				title: 'Zero-infrastructure desktop app',
+				description:
+					'An Electrobun shell with an embedded Hono and tRPC API over PGlite — shipped as a single installer with dev and stable builds that run side by side.',
+			},
+		],
+		technologies: [
+			'Bun',
+			'TypeScript',
+			'Next.js',
+			'Hono',
+			'tRPC',
+			'PGlite',
+			'Drizzle ORM',
+			'Electrobun',
+			'TailwindCSS',
+			'Turborepo',
+		],
+	},
 	{
 		slug: 'ampit',
 		title: 'Ampit',
@@ -480,10 +541,17 @@ export const EDUCATION = {
 	gpa: 'GPA 3.8 / 4.0',
 } as const;
 
+export const CERTIFICATES = [
+	{
+		title: 'Pedagogical Skills Certificate',
+		period: 'Jun — Oct 2026',
+	},
+] as const;
+
 export const CURRENT = {
 	role: 'Consultant',
 	company: 'Netcompany',
-	detail: 'Project Horizon — Life & Pension',
+	detail: 'PPD — ALP (AMPLIO Life & Pension)',
 } as const;
 
 export const SOCIALS = [

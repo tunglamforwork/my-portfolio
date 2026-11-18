@@ -1,4 +1,4 @@
-import { ABOUT, EDUCATION } from '@/data/portfolio';
+import { ABOUT, CERTIFICATES, EDUCATION } from '@/data/portfolio';
 
 export function About() {
 	return (
@@ -47,6 +47,21 @@ export function About() {
 									<p className='text-sm text-zinc-500'>{EDUCATION.gpa}</p>
 								</div>
 							</div>
+
+							{CERTIFICATES.map(certificate => (
+								<div
+									key={certificate.title}
+									className='mt-8 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2'
+								>
+									<div>
+										<p className='text-xl font-medium tracking-tight'>{certificate.title}</p>
+										<p className='text-sm text-zinc-500 mt-1'>Certificate</p>
+									</div>
+									<div className='md:text-right'>
+										<p className='text-sm'>{certificate.period}</p>
+									</div>
+								</div>
+							))}
 						</div>
 					</div>
 				</div>

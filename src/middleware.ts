@@ -32,8 +32,10 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all paths except Next.js internals and static files.
+     * Match all paths except Next.js internals and static files (anything with a
+     * file extension, e.g. /logo-mark.png, /favicon-32x32.png), so assets in
+     * /public are served as-is on blog.ttlam.dev instead of being rewritten to /blog/*.
      */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    '/((?!_next/static|_next/image|.*\\..*).*)',
   ],
 };

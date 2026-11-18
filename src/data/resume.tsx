@@ -95,7 +95,7 @@ export const DATA = {
 			start: 'May 2026',
 			end: 'Present',
 			description:
-				'Working on Horizon, a Life & Pension platform for FORCA — a multi-tenant system serving the LP and PKA pension providers, delivering pension services to members across Denmark.',
+				'Building ALP (AMPLIO Life & Pension) in the PPD business unit — a pension product providing a solution for pension companies, starting with FORCA and with AP as the next customer. Previously worked on Horizon, a multi-tenant Life & Pension platform for FORCA.',
 		},
 		{
 			company: 'Link Brokerages',
