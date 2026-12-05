@@ -124,16 +124,8 @@ export type DatePlan = {
 	review?: Review;
 };
 
-const DIR = '/dates/mot-ngay-o-sai-gon';
-const photo = (file: string, w: number, h: number, alt: string): GalleryPhoto => ({
-	src: `${DIR}/${file}.jpg`,
-	w,
-	h,
-	alt,
-});
-
-const MAP_PALACE =
-	'https://www.google.com/maps/search/?api=1&query=Dinh+%C4%90%E1%BB%99c+L%E1%BA%ADp+135+Nam+K%E1%BB%B3+Kh%E1%BB%9Fi+Ngh%C4%A9a+TP+H%E1%BB%93+Ch%C3%AD+Minh';
+const mapSearch = (query: string) =>
+	`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export const DATES: DatePlan[] = [
 	{
@@ -149,197 +141,67 @@ export const DATES: DatePlan[] = [
 			cta: 'Mở lời mời',
 		},
 		date: '2026-12-06',
-		startTime: '07:00',
+		startTime: '15:00',
 		intro: [
-			'Ngày 5/12 là tròn 3 tháng của mình. Anh muốn dành trọn ngày 6/12 cho riêng em để ăn mừng: sáng ngồi cà phê bệt, chiều xem phim, tối ăn một bữa thật ngon, rồi đi dạo phố và chạy xe quanh thành phố.',
+			'Ngày 5/12 là tròn 3 tháng của mình. Anh muốn dành buổi chiều và cả buổi tối 6/12 cho riêng em để ăn mừng: cùng nhau làm vòng charm, chụp photobooth, ăn tối với một ly vang, rồi đi dạo ăn vặt tới khi nào em mỏi chân thì thôi.',
 			'Mọi thứ anh đã sắp xếp sẵn. Em chỉ cần mang theo tâm trạng vui thôi.',
 		],
 		meetup: {
-			where: 'Cà phê bệt ở Dinh Độc Lập, 7:00 sáng',
+			where: 'xoxo.saigon, 15:00 chiều',
 			note: 'Anh sẽ nhắn em trước khi tới.',
-			mapUrl: MAP_PALACE,
+			mapUrl: mapSearch('xoxo.saigon'),
 		},
 		timeline: [
 			{
-				time: '07:00',
-				title: 'Cà phê bệt ở Dinh Độc Lập',
-				description: 'Một buổi sáng chậm rãi: ngồi bệt, uống cà phê, ngắm thành phố thức dậy.',
-				placeId: 'cafe-bet',
+				time: '15:00',
+				title: 'Làm vòng charm Ý tại xoxo.saigon',
+				description: 'Hai đứa tự chọn từng hạt charm, làm một chiếc vòng chỉ mình có.',
+				placeId: 'xoxo',
 			},
 			{
-				time: '15:25',
-				endTime: '17:55',
-				title: 'Xem phim Trại giam hạnh phúc',
-				description: 'Một bộ phim hài, nhiều cảm xúc cho buổi chiều.',
-				placeId: 'movie',
+				time: '16:30',
+				title: 'Đi chụp photobooth',
+				description: 'Vài dải ảnh nhỏ để giữ lại khoảnh khắc 3 tháng của mình.',
 			},
 			{
-				time: '18:30',
-				title: 'Ăn tối tại NOIRE Dining & Cafe',
-				description: 'Một bữa tối yên tĩnh, ngồi nói chuyện thật lâu.',
-				placeId: 'noire',
+				time: '18:45',
+				title: 'Ăn tối tại Mars & Venus',
+				description: 'Một bữa tối ấm cúng, nâng ly cho 3 tháng của mình.',
+				placeId: 'mar-venus',
 			},
 			{
-				time: '20:00',
-				title: 'Ghé Nhà thờ Đức Bà',
-				description: 'Dừng trước nhà thờ chụp vài tấm ảnh.',
-				placeId: 'nha-tho-duc-ba',
-			},
-			{
-				time: 'Tiếp theo',
-				title: 'Dạo phố đi bộ Nguyễn Huệ',
-				description: 'Đi bộ thong thả, ngắm đèn và người.',
-			},
-			{
-				time: 'Sau đó',
-				title: 'Chạy xe máy quanh thành phố',
-				description: 'Mình lượn một vòng Sài Gòn về đêm, thấy chỗ nào đẹp thì dừng lại.',
+				time: '20:30',
+				title: 'Đi dạo, ăn vặt',
+				description: 'Đi dạo phố, ăn vặt, uống trà sữa, ăn kem... thấy gì ngon thì ghé.',
 			},
 		],
 		places: [
 			{
-				id: 'cafe-bet',
-				name: 'Cà phê bệt, Dinh Độc Lập',
-				kind: 'Cà phê',
-				address: '135 Nam Kỳ Khởi Nghĩa, TP. Hồ Chí Minh',
-				mapUrl: MAP_PALACE,
+				id: 'xoxo',
+				name: 'xoxo.saigon',
+				kind: 'Làm vòng charm',
+				mapUrl: mapSearch('xoxo.saigon'),
 				description:
-					'Buổi sáng mình ngồi bệt uống cà phê quanh khu vực Dinh Độc Lập, không cần bàn ghế, chỉ cần hai ly cà phê và nhiều chuyện để kể.',
-				photos: [
-					photo('palace-2', 1200, 595, 'Bãi cỏ trước Dinh Độc Lập'),
-					photo('palace-3', 1200, 667, 'Sân thượng Dinh Độc Lập'),
-				],
-				photoCredit: 'Ảnh: Diego Delso (CC BY-SA 3.0), qua Wikimedia Commons',
+					'Mình sẽ cùng nhau chọn charm và làm vòng charm Ý, mỗi người một chiếc, làm kỷ niệm cho 3 tháng.',
+				facts: [{ label: 'Giờ mình đến', value: '15:00' }],
 			},
 			{
-				id: 'movie',
-				name: 'Trại giam hạnh phúc',
-				kind: 'Xem phim',
-				description:
-					'Phúc, một giáo viên hiền lành, vì cứu em gái mà phải vào tù. Giữa cuộc sống khắc nghiệt sau song sắt, sự tử tế của anh dần thay đổi cả người quản giáo nguyên tắc lẫn những phạm nhân khác.',
-				photos: [photo('movie-poster', 750, 500, 'Poster phim Trại giam hạnh phúc')],
-				photoCredit: 'Poster: Galaxy Cinema',
-				facts: [
-					{ label: 'Suất chiếu', value: '15:25 – 17:55' },
-					{ label: 'Thể loại', value: 'Hài, Gia đình, Tâm lý' },
-					{ label: 'Đạo diễn', value: 'Trung Lùn' },
-					{
-						label: 'Diễn viên',
-						value: 'Tuấn Trần, Ma Ran Đô, Lương Thế Thành, Sally Hồng Anh',
-					},
-					{ label: 'Khởi chiếu', value: '20/11/2026' },
-				],
-			},
-			{
-				id: 'noire',
-				name: 'NOIRE Dining & Cafe',
+				id: 'mar-venus',
+				name: 'Mars & Venus',
 				kind: 'Nhà hàng',
-				address: '1bis Phạm Ngọc Thạch, phường Sài Gòn, TP. Hồ Chí Minh',
-				mapUrl: 'https://www.google.com/maps/search/?api=1&query=10.781408,106.69692',
-				description:
-					'Nhà hàng kết hợp hương vị Á Đông đương đại với ẩm thực phương Tây, không gian xanh lục sang trọng, có chỗ ngồi trong nhà lẫn ngoài trời. Anh muốn tối nay mình ăn ở đây.',
-				photos: [
-					photo('noire-bar', 1000, 1000, 'Quầy bar xanh lục của NOIRE'),
-					photo('noire-dishes', 1000, 1000, 'Các món ăn trên bàn'),
-					photo('noire-night', 1000, 750, 'Mặt tiền NOIRE buổi tối'),
-					photo('noire-dinner-for-two', 1000, 688, 'Bàn ăn tối với vang'),
-					photo('noire-window', 1000, 1000, 'Chỗ ngồi cạnh cửa sổ'),
-					photo('noire-scallop-pasta', 1000, 667, 'Mì đen với sò điệp'),
-					photo('noire-grill', 1000, 750, 'Đĩa hải sản và thịt nướng'),
-					photo('noire-sign', 1000, 750, 'Biển hiệu NOIRE'),
-					photo('noire-patio', 1000, 589, 'Khu ngoài trời'),
-					photo('noire-salad', 1000, 1000, 'Salad tươi'),
-					photo('noire-hall', 1000, 750, 'Không gian bên trong'),
-					photo('noire-steak', 768, 1024, 'Bò bít tết'),
-					photo('noire-panna-cotta', 768, 1024, 'Panna cotta lá dứa'),
-					photo('noire-drink', 900, 1200, 'Đồ uống'),
-				],
-				photoCredit: 'Ảnh: Tripadvisor, DiningCity',
+				address: '176/9 Lê Văn Sỹ, TP. Hồ Chí Minh',
+				mapUrl: mapSearch('Mars & Venus, 176/9 Lê Văn Sỹ, Hồ Chí Minh'),
+				description: 'Bữa tối của mình tối nay, ngồi nói chuyện thật lâu bên ly vang.',
 				facts: [
-					{ label: 'Giờ mở cửa', value: '07:00 – 22:00' },
-					{ label: 'Ẩm thực', value: 'Á – Âu giao thoa' },
-					{ label: 'Hotline', value: '09 161 606 99' },
-					{ label: 'Giờ mình đến', value: '18:30' },
+					{ label: 'Giờ mở cửa', value: 'Từ 17:00' },
+					{ label: 'Website', value: 'marsvenus.vn' },
+					{ label: 'Giờ mình đến', value: '18:45' },
 				],
-				menuNote:
-					'Menu tham khảo từ Tripadvisor và DiningCity, có thể thay đổi. Set tối là chương trình Vietnam Restaurant Week 2026, chỉ đặt theo cặp 2 khách (700.000đ++ cho 2 người), chưa gồm 8% VAT và 5% phí dịch vụ.',
-				menu: [
-					{
-						title: 'Set tối 350.000đ/người · Khai vị (chọn 1)',
-						items: [
-							{ name: 'Pâté gan vịt ăn kèm bánh mì sourdough' },
-							{ name: 'Salad tôm và củ hồi' },
-						],
-					},
-					{
-						title: 'Set tối · Món chính (chọn 1)',
-						items: [
-							{ name: 'Bò bít tết Aukobe sốt rượu vang đỏ' },
-							{ name: 'Sườn heo BBQ sous vide kèm khoai lang' },
-						],
-					},
-					{
-						title: 'Set tối · Tráng miệng',
-						items: [{ name: 'Panna cotta lá dứa', note: 'Mỗi người một phần' }],
-					},
-					{
-						title: 'Set tối · Đồ uống (chọn 1)',
-						items: [
-							{ name: 'Vang trắng Paso Fino Sauvignon Blanc' },
-							{ name: 'Vang đỏ Paso Fino Cabernet Sauvignon' },
-							{
-								name: 'Midnight Blossom (mocktail)',
-								note: 'Trà xanh hoa nhài, hoa đậu biếc, vải, yuzu',
-							},
-						],
-					},
-					{
-						title: 'Món chính nổi bật',
-						items: [
-							{ name: 'Bò bọc bánh ngàn lớp Wellington', note: 'Theo giới thiệu của nhà hàng' },
-							{ name: 'Thăn ngoại bò Angus' },
-							{ name: 'Vịt ủ khô' },
-						],
-					},
-					{
-						title: 'Món Việt',
-						items: [
-							{ name: 'Phở bò', price: '170.000đ', note: 'Nạm, gầu, bò viên' },
-							{ name: 'Phở sườn bò', price: '230.000đ' },
-							{ name: 'Cơm tấm sườn nướng', price: '170.000đ', note: 'Kèm trứng ốp la' },
-						],
-					},
-					{
-						title: 'Món Tây',
-						items: [
-							{ name: 'Cá hồi hun khói trên bánh sourdough', price: '190.000đ' },
-							{ name: 'Bánh mì sourdough nấm nướng và ricotta', price: '110.000đ' },
-						],
-					},
-				],
-			},
-			{
-				id: 'nha-tho-duc-ba',
-				name: 'Nhà thờ Đức Bà Sài Gòn',
-				kind: 'Điểm dừng chân',
-				address: '01 Công xã Paris, phường Sài Gòn, TP. Hồ Chí Minh',
-				mapUrl:
-					'https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+th%E1%BB%9D+%C4%90%E1%BB%A9c+B%C3%A0+S%C3%A0i+G%C3%B2n',
-				description:
-					'Mình ghé trước nhà thờ chụp vài tấm ảnh rồi đi tiếp, sang phố đi bộ Nguyễn Huệ.',
-				photos: [
-					photo('cathedral-night', 1200, 900, 'Nhà thờ Đức Bà về đêm'),
-					photo('cathedral-1', 1200, 1004, 'Nhà thờ Đức Bà'),
-					photo('cathedral-3', 1200, 992, 'Nhà thờ Đức Bà và tượng Đức Mẹ'),
-				],
-				photoCredit:
-					'Ảnh: Wikimedia Commons (Chauduyan, public domain; Steffen Schmitz, CC BY-SA 4.0; Diego Delso, CC BY-SA 3.0)',
 			},
 		],
 		notes: [
-			'Tối mình chạy xe quanh thành phố, em mang theo áo khoác mỏng nhé.',
-			'Buổi sáng ngồi ngoài trời, em nhớ mang nón hoặc kem chống nắng.',
-			'Mình sẽ dạo bộ ở phố Nguyễn Huệ, em mang giày thoải mái nhé.',
+			'Buổi tối mình đi dạo và ăn vặt, em mang giày thoải mái nhé.',
+			'Mình có chụp photobooth, em cứ diện thật xinh nha.',
 		],
 		// Sau buổi hẹn, bỏ comment và điền cảm nhận:
 		// review: {
